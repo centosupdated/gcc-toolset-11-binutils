@@ -5,7 +5,7 @@
 Summary: A GNU collection of binary utilities
 Name: %{?scl_prefix}%{?cross}binutils%{?_with_debug:-debug}
 Version: 2.36.1
-Release: 1%{?dist}
+Release: 2%{?dist}
 License: GPLv3+
 URL: https://sourceware.org/binutils
 
@@ -247,6 +247,10 @@ Patch27: binutils-CVE-2021-3530.patch
 # Purpose:  Generate PLT relocs for weak undefined PowerPC function symbols.
 # Lifetime: Fixed in 2.37
 Patch28: binutils-ppc-weak-undefined-plt-relocs.patch
+
+# Purpose: Add options to control the display of multibyte characters.  CVE 2021-42574
+# Lifetime: Fixed in 2.38 (maybe)
+Patch29: binutils.unicode.patch
 
 #----------------------------------------------------------------------------
 
@@ -910,6 +914,9 @@ exit 0
 
 #----------------------------------------------------------------------------
 %changelog
+* Fri Nov 26 2021 Nick Clifton  <nickc@redhat.com> - 2.36.1-2
+- Add ability to control the display of unicode characters.  (#2009183)
+
 * Wed May 26 2021 Nick Clifton  <nickc@redhat.com> - 2.36.1-1
 - Rebase to GNU Binutils 2.36.1.  (#1962627)
 
